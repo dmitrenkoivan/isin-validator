@@ -23,6 +23,26 @@ U S   0 3 7 8 3 3 1 0 0   5
   └────────────────────────── Country / Issuer prefix (2 uppercase letters, ISO 3166-1 alpha-2 or XS)
 ```
 
+## How the ISIN Check Works (Step-by-Step)
+
+When validating a candidate ISIN (for example, `US0378331005`), the validator performs six steps:
+
+1. **Normalize the input:** Remove leading/trailing whitespace and convert letters to uppercase (e.g., `" us0378331005 "` becomes `"US0378331005"`).
+2. **Verify length:** Confirm the normalized string is exactly 12 characters long.
+3. **Validate character classes (ASCII-only):**
+   - **Country/issuer prefix (positions 1–2):** Must be 2 uppercase ASCII letters (`A–Z`). Using strict ASCII checks prevents homoglyph bugs such as Cyrillic letters that look identical to Latin ones.
+   - **NSIN (positions 3–11):** Must be 9 uppercase ASCII alphanumeric characters (`A–Z`, `0–9`).
+   - **Check digit (position 12):** Must be a single ASCII digit (`0–9`).
+4. **Convert letters to numbers (first 11 characters):** Keep digits `0–9` as-is and replace each letter `A–Z` with `10–35` (`A = 10`, `B = 11`, ..., `S = 28`, `U = 30`, ..., `Z = 35`).
+   - For `US037833100`, `U` becomes `30` and `S` becomes `28`, producing the digit stream `3028037833100`.
+5. **Apply the Luhn mod-10 weighting (right-to-left):**
+   - Moving from right to left across the converted digit stream, double every alternating digit starting with the rightmost digit (positions 1, 3, 5, ... from the right).
+   - If a doubled value is `10` or greater, add its two digits together (for example, `7 × 2 = 14` becomes `1 + 4 = 5`).
+   - Sum all resulting digits: for `3028037833100`, the total is `45`.
+6. **Compute and compare the check digit:**
+   - Calculate `(10 - (total % 10)) % 10`. For `45`, `(10 - 5) % 10 = 5`.
+   - Compare the expected check digit (`5`) with the 12th character of the input (`5`). If they match and all format checks passed, the ISIN is **VALID**; otherwise it is **INVALID** with an explicit error message.
+
 ## Quickstart
 
 ### Run CLI directly (no external dependencies required)
