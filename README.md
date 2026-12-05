@@ -84,3 +84,7 @@ pytest
 - [iban-validator](https://github.com/dmitrenkoivan/iban-validator) — Python library & CLI for ISO 13616 IBAN validation (91 countries)
 - [isin-validation-scripts](https://github.com/dmitrenkoivan/isin-validation-scripts) — Single-file ISIN validators in 8 languages (Python, JS, HTML, PHP, C#, C++, Java, VBA)
 - [iban-validation-scripts](https://github.com/dmitrenkoivan/iban-validation-scripts) — Minimal IBAN validators in 8 languages (all countries + per-country)
+
+## License & Legal Notice
+
+Released under the [MIT License](./LICENSE). Implements the public ISO 6166 check-digit algorithm without redistributing any proprietary ANNA or ISO databases. Provided as-is for engineering and reference use.
