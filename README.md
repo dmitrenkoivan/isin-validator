@@ -80,6 +80,7 @@ pytest
 
 ## Related Projects
 
+- [isin-enricher](https://github.com/dmitrenkoivan/isin-enricher) — Live ISIN enrichment via OpenFIGI & GLEIF APIs (no local database)
 - [iban-validator](https://github.com/dmitrenkoivan/iban-validator) — Python library & CLI for ISO 13616 IBAN validation (91 countries)
 - [isin-validation-scripts](https://github.com/dmitrenkoivan/isin-validation-scripts) — Single-file ISIN validators in 8 languages (Python, JS, HTML, PHP, C#, C++, Java, VBA)
 - [iban-validation-scripts](https://github.com/dmitrenkoivan/iban-validation-scripts) — Minimal IBAN validators in 8 languages (all countries + per-country)
