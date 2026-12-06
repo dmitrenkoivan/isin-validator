@@ -123,3 +123,9 @@ def validate_isin(raw: str) -> ValidationResult:
 def is_valid_isin(raw: str) -> bool:
     """Return True if the candidate ISIN is valid according to ISO 6166."""
     return validate_isin(raw).is_valid
+
+
+def build_isin(country_code: str, nsin: str) -> str:
+    """Build a valid 12-character ISIN from a 2-letter country code and 9-char NSIN."""
+    base11 = f"{normalize_isin(country_code)}{normalize_isin(nsin)}"
+    return f"{base11}{compute_check_digit(base11)}"

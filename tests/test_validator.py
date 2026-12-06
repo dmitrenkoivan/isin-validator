@@ -13,7 +13,7 @@ from unittest.mock import patch
 # Allow running via `python3 -m unittest` without editable install.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from isin_validator import compute_check_digit, is_valid_isin, validate_isin
+from isin_validator import build_isin, compute_check_digit, is_valid_isin, validate_isin
 from isin_validator.cli import main
 
 
@@ -70,6 +70,8 @@ class TestIsinValidator(unittest.TestCase):
 
     def test_compute_check_digit_validation(self) -> None:
         self.assertEqual(compute_check_digit("US037833100"), 5)
+        self.assertEqual(build_isin("us", "037833100"), "US0378331005")
+        self.assertEqual(build_isin("NL", "000000916"), "NL0000009165")
         with self.assertRaises(ValueError):
             compute_check_digit("SHORT")
 
