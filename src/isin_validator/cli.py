@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Ivan Dmytrenko (https://github.com/dmitrenkoivan/isin-validator)
+# SPDX-License-Identifier: Apache-2.0
 """Command-line interface for validating ISINs."""
 
 from __future__ import annotations
